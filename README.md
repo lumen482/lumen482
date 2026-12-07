@@ -43,7 +43,7 @@ meets the chosen threshold, so sysguard is safe to use in CI. See the
 - [sysguard issue #7](https://github.com/lumen482/sysguard/issues/7) — check selection and custom CLI thresholds.
 - [sysguard issue #8](https://github.com/lumen482/sysguard/issues/8) — Python 3.10–3.14 CI matrix with a coverage floor.
 - [pypa/pip-audit PR #1166](https://github.com/pypa/pip-audit/pull/1166) — escape pipes and newlines in Markdown table cells (closed by the maintainers as spam; not merged).
-- [pypa/pip-audit PR #1167](https://github.com/pypa/pip-audit/pull/1167) — deterministic JSON alias order.
+- [pypa/pip-audit PR #1167](https://github.com/pypa/pip-audit/pull/1167) — deterministic JSON alias order (also closed as spam by the maintainers; not merged).
 - [mobeloper/better-oss PR #72](https://github.com/mobeloper/better-oss/pull/72) — document the skill eval harness.
 - [mobeloper/better-oss PR #73](https://github.com/mobeloper/better-oss/pull/73) — lint workflows with actionlint.
 
