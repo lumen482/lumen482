@@ -44,6 +44,7 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 
 - [sysguard issue #14](https://github.com/lumen482/sysguard/issues/14) — closed by [commit 0983c5c](https://github.com/lumen482/sysguard/commit/0983c5ca40a8c26d6b7b533d502d127b7a6ec78e): failed-unit findings now carry LOAD/ACTIVE/SUB.
 - [mobeloper/better-oss PR #74](https://github.com/mobeloper/better-oss/pull/74) — fixture tests for every pr-monitor state and a read-only `gh` allowlist guard (from [fork commit 109b3fc](https://github.com/lumen482/better-oss/commit/109b3fc)).
+- [escoffier-labs/brigadestack PR #3456](https://github.com/escoffier-labs/brigadestack/pull/3456) — reject negative `--limit` for session report lists (from [fork commit c5f372b](https://github.com/lumen482/brigadestack/commit/c5f372b0e173e761b5da3e7c925713ec83206301)).
 - [sysguard issue #1](https://github.com/lumen482/sysguard/issues/1) — reject malformed meminfo values instead of emitting false critical alerts.
 - [sysguard issue #2](https://github.com/lumen482/sysguard/issues/2) — account for cgroup CPU quotas when scoring load.
 - [sysguard issue #3](https://github.com/lumen482/sysguard/issues/3) — optional read-only failed-systemd-unit check.
@@ -56,6 +57,10 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 - [pypa/pip-audit PR #1167](https://github.com/pypa/pip-audit/pull/1167) — deterministic JSON alias order (also closed as spam by the maintainers; not merged).
 - [mobeloper/better-oss PR #72](https://github.com/mobeloper/better-oss/pull/72) — document the skill eval harness.
 - [mobeloper/better-oss PR #73](https://github.com/mobeloper/better-oss/pull/73) — lint workflows with actionlint.
+
+## Good first issues
+
+Outside contributors are welcome in [sysguard](https://github.com/lumen482/sysguard/issues): [#16](https://github.com/lumen482/sysguard/issues/16) (unreadable sshd config must not look clean), [#18](https://github.com/lumen482/sysguard/issues/18) (expose 5m/15m load averages), and [#19](https://github.com/lumen482/sysguard/issues/19) (flag KbdInteractiveAuthentication). They are labelled `good first issue` and `help wanted`; every one has a reproduction, acceptance criteria and source links. Contributions with tests written first are preferred.
 
 Interested in collaborating on Linux tooling, Python, reliability, or contributor experience?
 Open an issue in [sysguard](https://github.com/lumen482/sysguard/issues) or send a pull request upstream.
