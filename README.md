@@ -9,7 +9,11 @@ Everything I ship is read-only by default, dependency-light, and covered by test
 - [**lumen482/better-oss**](https://github.com/lumen482/better-oss) — fork of [mobeloper/better-oss](https://github.com/mobeloper/better-oss), skills and guardrail hooks for reliable open-source contributions.
 - [**lumen482/pip-audit**](https://github.com/lumen482/pip-audit) — fork of [pypa/pip-audit](https://github.com/pypa/pip-audit), dependency vulnerability auditing for Python.
 
-Both forks track their upstreams exactly; changes are proposed as pull requests upstream, not committed to the fork's `main`.
+Both forks keep `main` as an exact mirror of upstream (`0de30ec` in [better-oss](https://github.com/mobeloper/better-oss/commit/0de30ec54eff5e2441d087d3bca721301d311464) and `864264b` in [pip-audit](https://github.com/pypa/pip-audit/commit/864264baeb9a9e30115a0f2838fe4769cf5a0840)). Work happens on branches and is proposed as pull requests upstream — forks and upstreams are never confused.
+
+## Contributing upstream
+
+Fork PRs from a new account start with workflows in `action_required` until a maintainer approves them. I read that as an approval gate, not a code failure, and I keep patches small and test-driven so approval is cheap.
 
 ## How I work
 
@@ -27,13 +31,19 @@ python3 -m pytest -q
 python3 -m sysguard --format json --fail-on none
 ```
 
-`--fail-on` accepts `none`, `warning`, or `critical`. The exit code is `1` only when a finding
-meets the chosen threshold, so sysguard is safe to use in CI. See the
-[check documentation](https://github.com/lumen482/sysguard#checks) and the
+`-m sysguard --format json --fail-on none` prints a versioned report: each finding
+carries `check`, `severity`, `message`, and check-specific `detail` (for example
+`cpu_source` for load, `source` for sshd, and `load`/`active`/`sub` for failed
+systemd units). `--fail-on` accepts `none`, `warning`, or `critical`; exit code `1`
+means a finding met the threshold, so sysguard is safe in CI. See the
+[check documentation](https://github.com/lumen482/sysguard#checks), the
+[JSON contract](https://github.com/lumen482/sysguard/blob/main/docs/json-schema.md), and the
 [open roadmap](https://github.com/lumen482/sysguard/issues).
 
 ## Recent work
 
+- [sysguard issue #14](https://github.com/lumen482/sysguard/issues/14) — closed by [commit 0983c5c](https://github.com/lumen482/sysguard/commit/0983c5ca40a8c26d6b7b533d502d127b7a6ec78e): failed-unit findings now carry LOAD/ACTIVE/SUB.
+- [mobeloper/better-oss PR #74](https://github.com/mobeloper/better-oss/pull/74) — fixture tests for every pr-monitor state and a read-only `gh` allowlist guard (from [fork commit 109b3fc](https://github.com/lumen482/better-oss/commit/109b3fc)).
 - [sysguard issue #1](https://github.com/lumen482/sysguard/issues/1) — reject malformed meminfo values instead of emitting false critical alerts.
 - [sysguard issue #2](https://github.com/lumen482/sysguard/issues/2) — account for cgroup CPU quotas when scoring load.
 - [sysguard issue #3](https://github.com/lumen482/sysguard/issues/3) — optional read-only failed-systemd-unit check.
