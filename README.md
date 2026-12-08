@@ -43,6 +43,7 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 ## Recent work
 
 - [sysguard issue #14](https://github.com/lumen482/sysguard/issues/14) — closed by [commit 0983c5c](https://github.com/lumen482/sysguard/commit/0983c5ca40a8c26d6b7b533d502d127b7a6ec78e): failed-unit findings now carry LOAD/ACTIVE/SUB.
+- [sysguard issue #16](https://github.com/lumen482/sysguard/issues/16) — closed by [commit e0a866e](https://github.com/lumen482/sysguard/commit/e0a866e2fabe1d0f20a557fabbadba25ba3d8bbe): an unreadable sshd_config now yields `ssh`/`unknown` instead of an all-clear.
 - [mobeloper/better-oss PR #74](https://github.com/mobeloper/better-oss/pull/74) — fixture tests for every pr-monitor state and a read-only `gh` allowlist guard (from [fork commit 109b3fc](https://github.com/lumen482/better-oss/commit/109b3fc)).
 - [escoffier-labs/brigadestack PR #3456](https://github.com/escoffier-labs/brigadestack/pull/3456) — reject negative `--limit` for session report lists (from [fork commit c5f372b](https://github.com/lumen482/brigadestack/commit/c5f372b0e173e761b5da3e7c925713ec83206301)).
 - [sysguard issue #1](https://github.com/lumen482/sysguard/issues/1) — reject malformed meminfo values instead of emitting false critical alerts.
@@ -60,7 +61,7 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 
 ## Good first issues
 
-Outside contributors are welcome in [sysguard](https://github.com/lumen482/sysguard/issues): [#16](https://github.com/lumen482/sysguard/issues/16) (unreadable sshd config must not look clean), [#18](https://github.com/lumen482/sysguard/issues/18) (expose 5m/15m load averages), and [#19](https://github.com/lumen482/sysguard/issues/19) (flag KbdInteractiveAuthentication). They are labelled `good first issue` and `help wanted`; every one has a reproduction, acceptance criteria and source links. Contributions with tests written first are preferred.
+Outside contributors are welcome in [sysguard](https://github.com/lumen482/sysguard/issues): [#18](https://github.com/lumen482/sysguard/issues/18) (expose 5m/15m load averages), [#19](https://github.com/lumen482/sysguard/issues/19) (flag KbdInteractiveAuthentication) and [#20](https://github.com/lumen482/sysguard/issues/20) (oversized configs must fail closed). They are labelled `good first issue` and `help wanted`; every one has a reproduction, acceptance criteria and source links. Contributions with tests written first are preferred.
 
 Interested in collaborating on Linux tooling, Python, reliability, or contributor experience?
 Open an issue in [sysguard](https://github.com/lumen482/sysguard/issues) or send a pull request upstream.
