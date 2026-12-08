@@ -5,11 +5,13 @@ Everything I ship is read-only by default, dependency-light, and covered by test
 
 ## Projects
 
-- [**lumen482/sysguard**](https://github.com/lumen482/sysguard) — my own project: read-only Linux health and security checks with JSON output and CI-friendly exit codes.
+- [**lumen482/sysguard**](https://github.com/lumen482/sysguard) — my own project: read-only Linux health and security checks with JSON output, CI-friendly exit codes, and an active contributor backlog.
 - [**lumen482/better-oss**](https://github.com/lumen482/better-oss) — fork of [mobeloper/better-oss](https://github.com/mobeloper/better-oss), skills and guardrail hooks for reliable open-source contributions.
+- [**lumen482/shamy-jadwal**](https://github.com/lumen482/shamy-jadwal) — fork of [omarelshamy25x/shamy-jadwal](https://github.com/omarelshamy25x/shamy-jadwal), pure-Python tables that line up with Arabic text.
+- [**lumen482/brigadestack**](https://github.com/lumen482/brigadestack) — fork of [escoffier-labs/brigadestack](https://github.com/escoffier-labs/brigadestack), shared memory for coding agents.
 - [**lumen482/pip-audit**](https://github.com/lumen482/pip-audit) — fork of [pypa/pip-audit](https://github.com/pypa/pip-audit), dependency vulnerability auditing for Python.
 
-Both forks keep `main` as an exact mirror of upstream (`0de30ec` in [better-oss](https://github.com/mobeloper/better-oss/commit/0de30ec54eff5e2441d087d3bca721301d311464) and `864264b` in [pip-audit](https://github.com/pypa/pip-audit/commit/864264baeb9a9e30115a0f2838fe4769cf5a0840)). Work happens on branches and is proposed as pull requests upstream — forks and upstreams are never confused.
+Forks are working copies only: branches are pushed to the fork and pull requests are opened against the upstream repository. A fork's `main` is never used as evidence that work landed upstream — the upstream PR and its state are the source of truth.
 
 ## Contributing upstream
 
@@ -42,7 +44,12 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 
 ## Recent work
 
-- [sysguard issue #14](https://github.com/lumen482/sysguard/issues/14) — closed by [commit 0983c5c](https://github.com/lumen482/sysguard/commit/0983c5ca40a8c26d6b7b533d502d127b7a6ec78e): failed-unit findings now carry LOAD/ACTIVE/SUB.
+- [sysguard #22](https://github.com/lumen482/sysguard/pull/22), [#23](https://github.com/lumen482/sysguard/pull/23), [#24](https://github.com/lumen482/sysguard/pull/24) and [#25](https://github.com/lumen482/sysguard/pull/25) — reviewed outside contributions, approved their fork CI runs and squash-merged them: oversized configs fail closed, `Include` expands multiple patterns with cycle/depth guards, load findings carry 5m/15m trends, and `PermitEmptyPasswords yes` is flagged. Each merge commit is on [main](https://github.com/lumen482/sysguard/commits/main).
+- [sysguard #27](https://github.com/lumen482/sysguard/issues/27) — fixed by [commit 514cfd1](https://github.com/lumen482/sysguard/commit/514cfd19a62c3d165d5e57d180f2f8ed27ca3649): negative and non-finite load averages now produce `unknown` instead of invalid JSON. [CI run](https://github.com/lumen482/sysguard/actions/runs/48128102754) green; 97 tests, 91% coverage.
+- New contributor entry points in sysguard: [#26](https://github.com/lumen482/sysguard/issues/26) (unreadable Include drop-ins), [#28](https://github.com/lumen482/sysguard/issues/28) (forged `detail.source`) and [#29](https://github.com/lumen482/sysguard/issues/29) (failed unit without description), each with an executed reproducer and acceptance criteria.
+- [mobeloper/better-oss #75](https://github.com/mobeloper/better-oss/pull/75) — Go search-strategy example from [fork commit 4e0ff67](https://github.com/lumen482/better-oss/commit/4e0ff67); docs-only, all four queries executed locally.
+- [omarelshamy25x/shamy-jadwal #7](https://github.com/omarelshamy25x/shamy-jadwal/pull/7) — line breaks and tabs in cells no longer break table alignment, from [fork commit 6f137c0](https://github.com/lumen482/shamy-jadwal/commit/6f137c0).
+- [sysguard #14](https://github.com/lumen482/sysguard/issues/14) — closed by [commit 0983c5c](https://github.com/lumen482/sysguard/commit/0983c5ca40a8c26d6b7b533d502d127b7a6ec78e): failed-unit findings now carry LOAD/ACTIVE/SUB.
 - [sysguard issue #19](https://github.com/lumen482/sysguard/issues/19) — closed by [commit 8190d11](https://github.com/lumen482/sysguard/commit/8190d11a7db4b454cdf73d9727e3d40235023576): keyboard-interactive auth (and its deprecated alias) is now flagged.
 - [sysguard issue #16](https://github.com/lumen482/sysguard/issues/16) — closed by [commit e0a866e](https://github.com/lumen482/sysguard/commit/e0a866e2fabe1d0f20a557fabbadba25ba3d8bbe): an unreadable sshd_config now yields `ssh`/`unknown` instead of an all-clear.
 - [mobeloper/better-oss PR #74](https://github.com/mobeloper/better-oss/pull/74) — fixture tests for every pr-monitor state and a read-only `gh` allowlist guard (from [fork commit 109b3fc](https://github.com/lumen482/better-oss/commit/109b3fc)).
@@ -62,7 +69,7 @@ means a finding met the threshold, so sysguard is safe in CI. See the
 
 ## Good first issues
 
-Outside contributors are welcome in [sysguard](https://github.com/lumen482/sysguard/issues): [#18](https://github.com/lumen482/sysguard/issues/18) (expose 5m/15m load averages), [#20](https://github.com/lumen482/sysguard/issues/20) (oversized configs must fail closed) and [#21](https://github.com/lumen482/sysguard/issues/21) (flag `PermitEmptyPasswords yes`). They are labelled `good first issue` and `help wanted`; every one has a reproduction, acceptance criteria and source links. Contributions with tests written first are preferred.
+Outside contributors are welcome in [sysguard](https://github.com/lumen482/sysguard/issues): [#26](https://github.com/lumen482/sysguard/issues/26) (unreadable `Include` drop-ins fail open), [#28](https://github.com/lumen482/sysguard/issues/28) (forged `detail.source` provenance), [#29](https://github.com/lumen482/sysguard/issues/29) (failed unit without description), [#17](https://github.com/lumen482/sysguard/issues/17) (symlinked Include directories) and [#15](https://github.com/lumen482/sysguard/issues/15) (world-writable directory check). They are labelled `help wanted` and, where the scope is small, `good first issue`; every one has a reproduction, acceptance criteria and source links. Contributions with tests written first are preferred.
 
 Interested in collaborating on Linux tooling, Python, reliability, or contributor experience?
 Open an issue in [sysguard](https://github.com/lumen482/sysguard/issues) or send a pull request upstream.
