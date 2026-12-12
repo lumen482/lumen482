@@ -19,7 +19,7 @@ Forks are working copies only: branches are pushed to the fork and pull requests
 
 ## Contributing upstream
 
-Fork PRs from a new account start with workflows in `action_required` until a maintainer approves them. I read that as an approval gate, not a code failure, and I keep patches small and test-driven so approval is cheap. When a CI check genuinely fails, I read the job log, fix the root cause, and say plainly what was wrong.
+Fork PRs from a new account start with workflows in `action_required` until a maintainer approves them. I read that as an approval gate, not a code failure, and I keep patches small and test-driven so approval is cheap. When a CI check genuinely fails, I read the job log, fix the root cause, and say plainly what was wrong. When an upstream PR goes `dirty`, I rebase my fork branch onto current upstream `main`, keep both sides' changelog and CLI docs when merging conflicts, re-run the suite, and force-push with `--force-with-lease`; a fork's stale `main` is never evidence that a patch is obsolete.
 
 ## How I work
 
