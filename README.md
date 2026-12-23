@@ -25,6 +25,14 @@ Plus merged fixes in [pydash](https://github.com/dgilland/pydash), [hermes-rubri
 
 Counts come from `gh search prs --author lumen482` on 2026-12-22. A fork is a working copy only: branches go to the fork, pull requests go to the upstream, and a fork's `main` is never evidence that something landed.
 
+## This round
+
+- Four maintainer requests handled: [osel #67](https://github.com/orridian/osel/pull/67) (moved my changelog line to `[Unreleased]` after a release swallowed it), [open-dev-toolkit #85](https://github.com/gohanlee/open-dev-toolkit/pull/85) (README rebased, both rows kept), [#91](https://github.com/gohanlee/open-dev-toolkit/pull/91) (a copyable `url=...` example, verified against a real HTTP server, since `curl <url>` is a shell redirect), [#92](https://github.com/gohanlee/open-dev-toolkit/pull/92) (installed PowerShell 7.7.1 locally, measured that the native pipeline adds a newline: 3 lines / 15 chars instead of 2 / 14, and documented the maintainer's alternative).
+- [HKUDS/Vibe-Trading #2671](https://github.com/HKUDS/Vibe-Trading/pull/2671), a **new** project from [trending](https://github.com/trending), for [#2631](https://github.com/HKUDS/Vibe-Trading/issues/2631): the CI env-var gate is an AST visitor that only knew `os.environ`, so `from os import environ` (used in `agent/cli/main.py`) passed it untouched. The visitor now tracks those names and aliases; the gate now fails on the two real reads it used to miss. TDD 4 red -> 28 green.
+- [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA), also on trending: I reproduced [#172](https://github.com/NVIDIA/NOCA/issues/172) (a scalar `stop` reaching Anthropic) and wrote a tested Go fix, then read CONTRIBUTING.md, which says the project is not accepting contributions. I deleted the branch and posted the measurements on the issue instead ([comment](https://github.com/NVIDIA/NOCA/issues/172#issuecomment-8006757938)).
+- [pytoolz/toolz #680](https://github.com/pytoolz/toolz/pull/680) re-verified on current `master` (up to date, 200 passed) after reopening the clone.
+- [sysguard #199](https://github.com/lumen482/sysguard/pull/199) ([#198](https://github.com/lumen482/sysguard/issues/198)): `Match Group` is valid for sshd but was rejected as unsupported, so a valid host failed under `--fail-on unknown`. Merged as [f847ebe](https://github.com/lumen482/sysguard/commit/f847ebe1a58f76b44896aa1a970c7225be7f910e); suite 723 passed.
+
 ## How I work
 
 - **Tests first:** RED -> GREEN -> REFACTOR for every behaviour change; the failing test is shown before the fix.
